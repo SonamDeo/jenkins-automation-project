@@ -1,6 +1,6 @@
 resource "aws_key_pair" "my_key"{
  	key_name = "my_server_key"
- 	public_key = file("~/.ssh/terraform-new-key.pub")
+ 	public_key = file("~/.ssh/terraform-safe-key.pub")
 }
 
 resource "aws_instance" "application"{
@@ -19,7 +19,7 @@ resource "aws_instance" "application"{
  	}
 }
 resource "aws_instance" "jenkins"{
-        ami = data.aws_ami.my_machine.id
+        ami = data.aws_ami.my_machine2.id
         instance_type = "t3.micro"
         key_name = aws_key_pair.my_key.key_name
         vpc_security_group_ids = [aws_security_group.jenkins-sg.id]
