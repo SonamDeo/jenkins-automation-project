@@ -20,13 +20,13 @@ resource "aws_instance" "application"{
 }
 resource "aws_instance" "jenkins"{
         ami = data.aws_ami.my_machine2.id
-        instance_type = "t3.micro"
+        instance_type = "t8i.small"
         key_name = aws_key_pair.my_key.key_name
         vpc_security_group_ids = [aws_security_group.jenkins-sg.id]
 	subnet_id = aws_subnet.public.id
 	associate_public_ip_address = true
 	root_block_device {
-    	  volume_size = 15
+    	  volume_size = 65
     	  volume_type = "gp3"
   	}
 	tags = {
